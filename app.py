@@ -9,6 +9,8 @@ import io
 app = Flask(__name__)
 
 # Load the model once when the server starts
+# Limit PyTorch to 1 thread to prevent memory crashes on Render's 512MB free tier
+torch.set_num_threads(1)
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 model = models.mobilenet_v3_small(weights=None)
 num_ftrs = model.classifier[3].in_features
